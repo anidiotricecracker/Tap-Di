@@ -1,0 +1,42 @@
+<div class="admin-container">
+  <h2>Quản lý danh sách Sách</h2>
+
+  <div style="margin-bottom: 16px;">
+    <a href="/admin/books/add" class="btn btn-primary">+ Thêm sách mới</a>
+  </div>
+
+  <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tên sách</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Tồn kho</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each books}}
+        <tr>
+          <td>{{this.id}}</td>
+          <td>{{this.title}}</td>
+          <td>{{this.category_name}}</td>
+          <td>{{this.price}}</td>
+          <td>{{this.stock}}</td>
+          <td>
+            <a href="/admin/books/edit/{{this.id}}">Sửa</a>
+            |
+            <form action="/admin/books/delete/{{this.id}}" method="POST" style="display:inline;">
+              <button type="submit" onclick="return confirm('Bạn có chắc muốn xóa sách này?')">Xóa</button>
+            </form>
+          </td>
+        </tr>
+      {{else}}
+        <tr>
+          <td colspan="6" style="text-align: center;">Chưa có cuốn sách nào trong hệ thống.</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

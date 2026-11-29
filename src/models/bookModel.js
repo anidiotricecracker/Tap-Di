@@ -1,6 +1,5 @@
 // Truy vấn dữ liệu - sách
 const pool = require("../config/db");
-
 async function getAllBooks(filters = {}) {
   let sql = `
     SELECT
@@ -23,7 +22,6 @@ async function getAllBooks(filters = {}) {
   const rows = ketQua[0];
   return rows;
 }
-
 async function getBookById(id) {
   const sql = `
         SELECT books.*, categories.name AS category_name
@@ -52,9 +50,35 @@ async function createBook(bookData) {
   const result = ketQua[0];
   return result.insertId;
 }
-
+async function updateBook(id, bookData) {
+  const sql = `
+    UPDATE books 
+    SET title = ?, author = ?, price = ?, stock = ?, description = ?, category_id = ? 
+    WHERE id = ?
+  `;
+  const params = [
+    bookData.title,
+    bookData.author,
+    bookData.price,
+    bookData.stock,
+    bookData.description,
+    bookData.category_id,
+    id,
+  ];
+  const ketQua = await pool.query(sql, params);
+  const result = ketQua[0];
+  return result.affectedRows;
+}
+async function deleteBook(id) {
+  const sql = `DELETE FROM books WHERE id = ?`;
+  const ketQua = await pool.query(sql, [id]);
+  const result = ketQua[0];
+  return result.affectedRows;
+}
 module.exports = {
   getAllBooks,
   getBookById,
   createBook,
+  updateBook,
+  deleteBook,
 };

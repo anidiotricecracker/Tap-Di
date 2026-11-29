@@ -42,16 +42,105 @@ async function postAddBook(req, res) {
       category_id: numCategoryId,
     });
 
-    // Chuyển hướng về trang chủ theo luồng PRG
-    res.redirect('/');
+    // Chuyển hướng về trang quản lý sách của Admin
+    res.redirect('/admin/books');
   } catch (error) {
     console.error('Lỗi khi thêm sách mới:', error);
     res.status(500).send('Lỗi máy chủ khi lưu sách');
   }
 }
 
-// 3. Export các hàm xử lý
+// 3. Hiển thị danh sách sách quản trị (GET /admin/books)
+async function getManageBooksPage(req, res) {
+  try {
+    const books = await bookModel.getAllBooks();
+    res.render('admin/manageBooks', { books });
+  } catch (error) {
+    console.error('Lỗi khi tải trang quản lý sách:', error);
+    res.status(500).send('Lỗi máy chủ nội bộ');
+  }
+}
+
+// 4. Hiển thị form sửa sách kèm dữ liệu cũ (GET /admin/books/edit/:id)
+async function getEditBookPage(req, res) {
+  try {
+    const id = req.params.id;
+    const [book, categories] = await Promise.all([
+      bookModel.getBookById(id),
+      categoryModel.getAllCategories(),
+    ]);
+
+    if (!book) {
+      return res.status(404).send('Không tìm thấy cuốn sách này!');
+    }
+
+    // Gắn cờ isSelected để Handlebars tự động chọn đúng danh mục cũ
+    const formattedCategories = categories.map((cat) => ({
+      ...cat,
+      isSelected: cat.id === book.category_id,
+    }));
+
+    res.render('admin/editBook', { book, categories: formattedCategories });
+  } catch (error) {
+    console.error('Lỗi khi tải trang sửa sách:', error);
+    res.status(500).send('Lỗi máy chủ nội bộ');
+  }
+}
+
+// 5. Xử lý cập nhật thông tin sách (POST /admin/books/edit/:id)
+async function postEditBook(req, res) {
+  try {
+    const id = req.params.id;
+    const { title, author, price, stock, description, category_id } = req.body;
+
+    // Ép kiểu và kiểm tra dữ liệu tương tự postAddBook
+    const numPrice = Number(price);
+    const numStock = Number(stock) || 0;
+    const numCategoryId = Number(category_id);
+
+    if (
+      !title || title.trim() === '' ||
+      !author || author.trim() === '' ||
+      isNaN(numPrice) || numPrice < 0 ||
+      isNaN(numCategoryId) || numCategoryId <= 0
+    ) {
+      return res.status(400).send('Dữ liệu không hợp lệ! Vui lòng nhập đầy đủ tên sách, tác giả, danh mục và giá không âm.');
+    }
+
+    await bookModel.updateBook(id, {
+      title: title.trim(),
+      author: author.trim(),
+      price: numPrice,
+      stock: numStock,
+      description: description ? description.trim() : '',
+      category_id: numCategoryId,
+    });
+
+    res.redirect('/admin/books');
+  } catch (error) {
+    console.error('Lỗi khi cập nhật sách:', error);
+    res.status(500).send('Lỗi máy chủ khi cập nhật sách');
+  }
+}
+
+// 6. Xử lý xóa sách (POST /admin/books/delete/:id)
+async function postDeleteBook(req, res) {
+  try {
+    const id = req.params.id;
+    await bookModel.deleteBook(id);
+    res.redirect('/admin/books');
+  } catch (error) {
+    console.error('Lỗi khi xóa sách:', error);
+    res.status(500).send('Lỗi máy chủ khi xóa sách');
+  }
+}
+
+// Export các hàm xử lý
 module.exports = {
   getAddBookPage,
   postAddBook,
+  getManageBooksPage,
+  getEditBookPage,
+  postEditBook,
+  postDeleteBook,
 };
