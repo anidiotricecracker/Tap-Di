@@ -19,9 +19,13 @@ app.use(
   }),
 );
 
-// 2. Middleware truyền biến user xuống toàn bộ file .hbs
+// 2. Middleware truyền biến user và cartCount xuống toàn bộ file .hbs
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
+
+  const cart = req.session.cart || [];
+  res.locals.cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   next();
 });
 
@@ -42,11 +46,13 @@ const indexRouter = require("./routes/index");
 const bookRoutes = require("./routes/bookRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const authRoutes = require("./routes/authRoutes");
+const cartRoutes = require("./routes/cartRoutes");
 
 app.use("/", indexRouter);
 app.use("/books", bookRoutes);
 app.use("/admin", adminRoutes);
 app.use("/auth", authRoutes);
+app.use("/cart", cartRoutes);
 
 app.listen(port, () => {
   console.log(`Example app listening at http://localhost:${port}`);

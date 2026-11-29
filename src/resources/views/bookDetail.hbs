@@ -4,6 +4,25 @@
   <p><strong>Danh mục:</strong> {{this.book.category_name}}</p>
   <p><strong>Giá bán:</strong> {{this.book.price}} VNĐ</p>
   <p><strong>Số lượng còn lại:</strong> {{this.book.stock}} cuốn</p>
+
+  {{#if this.book.stock}}
+    <form action="/cart/add/{{this.book.id}}" method="POST" style="margin: 12px 0;">
+      <label for="quantity"><strong>Số lượng mua:</strong></label>
+      <input
+        type="number"
+        id="quantity"
+        name="quantity"
+        value="1"
+        min="1"
+        max="{{this.book.stock}}"
+        required
+      />
+      <button type="submit">Thêm vào giỏ hàng</button>
+    </form>
+  {{else}}
+    <p style="color: red; font-weight: bold;">Tạm hết hàng</p>
+  {{/if}}
+
   <hr />
   <h3>Mô tả sách:</h3>
   <p>{{this.book.description}}</p>

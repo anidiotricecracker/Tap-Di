@@ -1,0 +1,42 @@
+<div class="cart-container">
+    <h2>Giỏ hàng của bạn</h2>
+
+    {{#if cartItems.length}}
+        <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>Tên sách</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each cartItems}}
+                    <tr>
+                        <td>
+                            <a href="/books/{{this.book_id}}">{{this.title}}</a>
+                        </td>
+                        <td>{{this.price}} đ</td>
+                        <td>{{this.quantity}}</td>
+                        <td><strong>{{this.subtotal}} đ</strong></td>
+                        <td>
+                            <form action="/cart/remove/{{this.book_id}}" method="POST">
+                                <button type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px; text-align: right;">
+            <h3>Tổng thanh toán: <span style="color: #d9534f;">{{totalPrice}} đ</span></h3>
+            <a href="/">← Tiếp tục mua sắm</a>
+        </div>
+    {{else}}
+        <p>Giỏ hàng của bạn đang trống.</p>
+        <a href="/books">Khám phá danh mục sách ngay</a>
+    {{/if}}
+</div>
