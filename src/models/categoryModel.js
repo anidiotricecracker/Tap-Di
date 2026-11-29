@@ -1,11 +1,13 @@
 // Truy vấn dữ liệu - danh mục sách
-const pool = require('../config/db');
+const pool = require("../config/db");
 
-const getAllCategories = async () => {
-    const [rows] = await pool.query('SELECT * FROM categories');
-    return rows;
+const getAllCategories = async function () {
+  const sql = `SELECT * FROM categories`;
+  const ketQua = await pool.query(sql);
+  const rows = ketQua[0];
+  return rows;
 };
 
 module.exports = {
-    getAllCategories,
+  getAllCategories,
 };
