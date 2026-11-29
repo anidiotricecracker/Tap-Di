@@ -20,8 +20,13 @@
         </form>
       </li>
       <li class="menu-item"><a href="#">Biểu tượng giỏ hàng</a></li>
-      <li class="menu-item"><a href="#">Đăng nhập</a></li>
-      <li class="menu-item"><a href="#">Đăng ký</a></li>
+      {{#if user}}
+        <li class="menu-item"><span>Xin chào, {{user.full_name}}</span></li>
+        <li class="menu-item"><a href="/auth/logout">Đăng xuất</a></li>
+      {{else}}
+        <li class="menu-item"><a href="/auth/login">Đăng nhập</a></li>
+        <li class="menu-item"><a href="/auth/register">Đăng ký</a></li>
+      {{/if}}
     </ul>
   </nav>
   <hr />

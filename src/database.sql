@@ -35,3 +35,11 @@ INSERT INTO books (title, author, price, description, category_id) VALUES
 ('Sách chưa phân loại', 'Tác giả ẩn danh', 50000, 'Dùng để test chức năng LEFT JOIN khi category_id bị NULL.', NULL);
 USE bookstore_db;
 ALTER TABLE books ADD COLUMN stock INT NOT NULL DEFAULT 10;
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('customer', 'admin') DEFAULT 'customer',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

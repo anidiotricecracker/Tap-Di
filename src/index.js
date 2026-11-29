@@ -1,11 +1,30 @@
 const path = require("path");
 const express = require("express");
 const { engine } = require("express-handlebars");
+const session = require("express-session");
+
 const app = express();
 const port = 4001;
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
+
+// 1. Cấu hình Session (đặt sau urlencoded/json và trước các routes)
+app.use(
+  session({
+    secret: "bookstore_secret_key",
+    resave: false,
+    saveUninitialized: false,
+  }),
+);
+
+// 2. Middleware truyền biến user xuống toàn bộ file .hbs
+app.use((req, res, next) => {
+  res.locals.user = req.session.user || null;
+  next();
+});
+
 app.engine(
   "hbs",
   engine({
@@ -17,12 +36,18 @@ app.engine(
 );
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "resources", "views"));
+
+// 3. Import và gắn các Routes
 const indexRouter = require("./routes/index");
 const bookRoutes = require("./routes/bookRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const authRoutes = require("./routes/authRoutes");
+
 app.use("/", indexRouter);
 app.use("/books", bookRoutes);
 app.use("/admin", adminRoutes);
+app.use("/auth", authRoutes);
+
 app.listen(port, () => {
   console.log(`Example app listening at http://localhost:${port}`);
 });
