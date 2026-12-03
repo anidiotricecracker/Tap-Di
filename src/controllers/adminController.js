@@ -1,14 +1,15 @@
-const bookModel = require('../models/bookModel');
-const categoryModel = require('../models/categoryModel');
+// Điều phối thao tác của người bán
+const bookModel = require("../models/bookModel");
+const categoryModel = require("../models/categoryModel");
 
 // 1. Hiển thị form thêm sách mới (GET /admin/books/add)
 async function getAddBookPage(req, res) {
   try {
     const categories = await categoryModel.getAllCategories();
-    res.render('admin/addBook', { categories });
+    res.render("admin/addBook", { categories });
   } catch (error) {
-    console.error('Lỗi khi tải trang thêm sách:', error);
-    res.status(500).send('Lỗi máy chủ nội bộ');
+    console.error("Lỗi khi tải trang thêm sách:", error);
+    res.status(500).send("Lỗi máy chủ nội bộ");
   }
 }
 
@@ -24,12 +25,20 @@ async function postAddBook(req, res) {
 
     // Kiểm tra validation cơ bản
     if (
-      !title || title.trim() === '' ||
-      !author || author.trim() === '' ||
-      isNaN(numPrice) || numPrice < 0 ||
-      isNaN(numCategoryId) || numCategoryId <= 0
+      !title ||
+      title.trim() === "" ||
+      !author ||
+      author.trim() === "" ||
+      isNaN(numPrice) ||
+      numPrice < 0 ||
+      isNaN(numCategoryId) ||
+      numCategoryId <= 0
     ) {
-      return res.status(400).send('Dữ liệu không hợp lệ! Vui lòng nhập đầy đủ tên sách, tác giả, danh mục và giá không âm.');
+      return res
+        .status(400)
+        .send(
+          "Dữ liệu không hợp lệ! Vui lòng nhập đầy đủ tên sách, tác giả, danh mục và giá không âm.",
+        );
     }
 
     // Gọi Model để thêm vào MySQL
@@ -38,15 +47,15 @@ async function postAddBook(req, res) {
       author: author.trim(),
       price: numPrice,
       stock: numStock,
-      description: description ? description.trim() : '',
+      description: description ? description.trim() : "",
       category_id: numCategoryId,
     });
 
     // Chuyển hướng về trang quản lý sách của Admin
-    res.redirect('/admin/books');
+    res.redirect("/admin/books");
   } catch (error) {
-    console.error('Lỗi khi thêm sách mới:', error);
-    res.status(500).send('Lỗi máy chủ khi lưu sách');
+    console.error("Lỗi khi thêm sách mới:", error);
+    res.status(500).send("Lỗi máy chủ khi lưu sách");
   }
 }
 
@@ -54,10 +63,10 @@ async function postAddBook(req, res) {
 async function getManageBooksPage(req, res) {
   try {
     const books = await bookModel.getAllBooks();
-    res.render('admin/manageBooks', { books });
+    res.render("admin/manageBooks", { books });
   } catch (error) {
-    console.error('Lỗi khi tải trang quản lý sách:', error);
-    res.status(500).send('Lỗi máy chủ nội bộ');
+    console.error("Lỗi khi tải trang quản lý sách:", error);
+    res.status(500).send("Lỗi máy chủ nội bộ");
   }
 }
 
@@ -71,19 +80,29 @@ async function getEditBookPage(req, res) {
     ]);
 
     if (!book) {
-      return res.status(404).send('Không tìm thấy cuốn sách này!');
+      return res.status(404).send("Không tìm thấy cuốn sách này!");
     }
 
-    // Gắn cờ isSelected để Handlebars tự động chọn đúng danh mục cũ
-    const formattedCategories = categories.map((cat) => ({
-      ...cat,
-      isSelected: cat.id === book.category_id,
-    }));
+    // Tự động chọn đúng danh mục cũ
+    const formattedCategories = [];
+    for (let i = 0; i < categories.length; i++) {
+      const currentCategory = categories[i];
+      let isMatch = false;
+      if (currentCategory.id === book.category_id) {
+        isMatch = true;
+      }
+      const newCategoryObject = {
+        id: currentCategory.id,
+        name: currentCategory.name,
+        isSelected: isMatch,
+      };
+      formattedCategories.push(newCategoryObject);
+    }
 
-    res.render('admin/editBook', { book, categories: formattedCategories });
+    res.render("admin/editBook", { book, categories: formattedCategories });
   } catch (error) {
-    console.error('Lỗi khi tải trang sửa sách:', error);
-    res.status(500).send('Lỗi máy chủ nội bộ');
+    console.error("Lỗi khi tải trang sửa sách:", error);
+    res.status(500).send("Lỗi máy chủ nội bộ");
   }
 }
 
@@ -99,12 +118,20 @@ async function postEditBook(req, res) {
     const numCategoryId = Number(category_id);
 
     if (
-      !title || title.trim() === '' ||
-      !author || author.trim() === '' ||
-      isNaN(numPrice) || numPrice < 0 ||
-      isNaN(numCategoryId) || numCategoryId <= 0
+      !title ||
+      title.trim() === "" ||
+      !author ||
+      author.trim() === "" ||
+      isNaN(numPrice) ||
+      numPrice < 0 ||
+      isNaN(numCategoryId) ||
+      numCategoryId <= 0
     ) {
-      return res.status(400).send('Dữ liệu không hợp lệ! Vui lòng nhập đầy đủ tên sách, tác giả, danh mục và giá không âm.');
+      return res
+        .status(400)
+        .send(
+          "Dữ liệu không hợp lệ! Vui lòng nhập đầy đủ tên sách, tác giả, danh mục và giá không âm.",
+        );
     }
 
     await bookModel.updateBook(id, {
@@ -112,14 +139,14 @@ async function postEditBook(req, res) {
       author: author.trim(),
       price: numPrice,
       stock: numStock,
-      description: description ? description.trim() : '',
+      description: description ? description.trim() : "",
       category_id: numCategoryId,
     });
 
-    res.redirect('/admin/books');
+    res.redirect("/admin/books");
   } catch (error) {
-    console.error('Lỗi khi cập nhật sách:', error);
-    res.status(500).send('Lỗi máy chủ khi cập nhật sách');
+    console.error("Lỗi khi cập nhật sách:", error);
+    res.status(500).send("Lỗi máy chủ khi cập nhật sách");
   }
 }
 
@@ -128,10 +155,10 @@ async function postDeleteBook(req, res) {
   try {
     const id = req.params.id;
     await bookModel.deleteBook(id);
-    res.redirect('/admin/books');
+    res.redirect("/admin/books");
   } catch (error) {
-    console.error('Lỗi khi xóa sách:', error);
-    res.status(500).send('Lỗi máy chủ khi xóa sách');
+    console.error("Lỗi khi xóa sách:", error);
+    res.status(500).send("Lỗi máy chủ khi xóa sách");
   }
 }
 

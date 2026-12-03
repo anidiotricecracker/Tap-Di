@@ -3,57 +3,60 @@ const express = require("express");
 const { engine } = require("express-handlebars");
 const session = require("express-session");
 
-const app = express();
+const application = express();
 const port = 4001;
 
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+application.use(express.urlencoded({ extended: true }));
+application.use(express.json());
+application.use(express.static(path.join(__dirname, "public")));
 
-// 1. Cấu hình Session (đặt sau urlencoded/json và trước các routes)
-app.use(
+// 1. Cấu hình Session
+application.use(
   session({
     secret: "bookstore_secret_key",
     resave: false,
     saveUninitialized: false,
-  }),
+  })
 );
 
-// 2. Middleware truyền biến user và cartCount xuống toàn bộ file .hbs
-app.use((req, res, next) => {
-  res.locals.user = req.session.user || null;
+// 2. Middleware truyền biến dùng chung xuống toàn bộ file .hbs
+application.use(function (request, response, next) {
+  response.locals.user = request.session.user || null;
 
-  const cart = req.session.cart || [];
-  res.locals.cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cart = request.session.cart || [];
+  response.locals.cartCount = cart.reduce(function (sum, item) {
+    return sum + item.quantity;
+  }, 0);
 
   next();
 });
 
-app.engine(
+// 3. Cấu hình Template Engine Handlebars (giữ đuôi .hbs khớp với thư mục views)
+application.engine(
   "hbs",
   engine({
     extname: ".hbs",
     defaultLayout: "main",
     layoutsDir: path.join(__dirname, "resources", "views", "layouts"),
     partialsDir: path.join(__dirname, "resources", "views", "partials"),
-  }),
+  })
 );
-app.set("view engine", "hbs");
-app.set("views", path.join(__dirname, "resources", "views"));
+application.set("view engine", "hbs");
+application.set("views", path.join(__dirname, "resources", "views"));
 
-// 3. Import và gắn các Routes
+// 4. Import và gắn các Routes
 const indexRouter = require("./routes/index");
 const bookRoutes = require("./routes/bookRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const authRoutes = require("./routes/authRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 
-app.use("/", indexRouter);
-app.use("/books", bookRoutes);
-app.use("/admin", adminRoutes);
-app.use("/auth", authRoutes);
-app.use("/cart", cartRoutes);
+application.use("/", indexRouter);
+application.use("/books", bookRoutes);
+application.use("/admin", adminRoutes);
+application.use("/auth", authRoutes);
+application.use("/cart", cartRoutes);
 
-app.listen(port, () => {
-  console.log(`Example app listening at http://localhost:${port}`);
+application.listen(port, function () {
+  console.log(`Example application listening at http://localhost:${port}`);
 });

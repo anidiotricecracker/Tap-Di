@@ -5,7 +5,12 @@
     <a href="/admin/books/add" class="btn btn-primary">+ Thêm sách mới</a>
   </div>
 
-  <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <table
+    border="1"
+    cellpadding="8"
+    cellspacing="0"
+    style="width: 100%; border-collapse: collapse;"
+  >
     <thead>
       <tr>
         <th>ID</th>
@@ -27,14 +32,22 @@
           <td>
             <a href="/admin/books/edit/{{this.id}}">Sửa</a>
             |
-            <form action="/admin/books/delete/{{this.id}}" method="POST" style="display:inline;">
-              <button type="submit" onclick="return confirm('Bạn có chắc muốn xóa sách này?')">Xóa</button>
+            <form
+              action="/admin/books/delete/{{this.id}}"
+              method="POST"
+              style="display:inline;"
+            >
+              <button
+                type="submit"
+                onclick="return confirm('Bạn có chắc muốn xóa sách này?')"
+              >Xóa</button>
             </form>
           </td>
         </tr>
       {{else}}
         <tr>
-          <td colspan="6" style="text-align: center;">Chưa có cuốn sách nào trong hệ thống.</td>
+          <td colspan="6" style="text-align: center;">Chưa có cuốn sách nào
+            trong hệ thống.</td>
         </tr>
       {{/each}}
     </tbody>

@@ -1,26 +1,26 @@
-  <body>
+<body>
+  <div>
+    <span>Danh mục: </span>
+    {{#each categories}}
+      |
+      <a href="/?category={{this.id}}">{{this.name}}</a>
+    {{/each}}
+    |
+  </div>
+  <hr />
+  <h1>Danh sách Sách trong Cửa Hàng</h1>
+  <hr />
+  {{#each books}}
     <div>
-      <span>Danh mục: </span>
-      {{#each categories}}
-        |
-        <a href="/?category={{this.id}}">{{this.name}}</a>
-      {{/each}}
-        |
+      <h3>
+        <a href="/books/{{this.id}}">{{this.title}}</a>
+      </h3>
+      <p>Tác giả: {{this.author}}</p>
+      <p>Giá bán: {{this.price}} VNĐ</p>
+      <p>Danh mục: {{this.category_name}}</p>
     </div>
     <hr />
-    <h1>Danh sách Sách trong Cửa Hàng</h1>
-    <hr />
-    {{#each books}}
-      <div>
-        <h3>
-          <a href="/books/{{this.id}}">{{this.title}}</a>
-        </h3>
-        <p>Tác giả: {{this.author}}</p>
-        <p>Giá bán: {{this.price}} VNĐ</p>
-        <p>Danh mục: {{this.category_name}}</p>
-      </div>
-      <hr />
-    {{else}}
-      <p>Không tìm thấy cuốn sách nào phù hợp</p>
-    {{/each}}
-  </body>
+  {{else}}
+    <p>Không tìm thấy cuốn sách nào phù hợp</p>
+  {{/each}}
+</body>

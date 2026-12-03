@@ -6,7 +6,11 @@
   <p><strong>Số lượng còn lại:</strong> {{this.book.stock}} cuốn</p>
 
   {{#if this.book.stock}}
-    <form action="/cart/add/{{this.book.id}}" method="POST" style="margin: 12px 0;">
+    <form
+      action="/cart/add/{{this.book.id}}"
+      method="POST"
+      style="margin: 12px 0;"
+    >
       <label for="quantity"><strong>Số lượng mua:</strong></label>
       <input
         type="number"

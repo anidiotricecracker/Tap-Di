@@ -1,13 +1,16 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const authController = require('../controllers/authController');
+const authController = require("../controllers/authController");
 
-router.get('/register', authController.getRegisterPage);
-router.post('/register', authController.postRegister);
+// Đăng nhâppj
+router.get("/register", authController.getRegisterPage);
+router.post("/register", authController.postRegister);
 
-router.get('/login', authController.getLoginPage);
-router.post('/login', authController.postLogin);
+// Đăng ký
+router.get("/login", authController.getLoginPage);
+router.post("/login", authController.postLogin);
 
-router.get('/logout', authController.logout);
+// Đăng xuất
+router.get("/logout", authController.logout);
 
 module.exports = router;
