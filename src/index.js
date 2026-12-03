@@ -50,12 +50,14 @@ const bookRoutes = require("./routes/bookRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const authRoutes = require("./routes/authRoutes");
 const cartRoutes = require("./routes/cartRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 application.use("/", indexRouter);
 application.use("/books", bookRoutes);
 application.use("/admin", adminRoutes);
 application.use("/auth", authRoutes);
 application.use("/cart", cartRoutes);
+application.use("/orders", orderRoutes);
 
 application.listen(port, function () {
   console.log(`Example application listening at http://localhost:${port}`);

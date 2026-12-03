@@ -39,7 +39,17 @@
     <div style="margin-top: 20px; text-align: right;">
       <h3>Tổng thanh toán:
         <span style="color: #d9534f;">{{totalPrice}} đ</span></h3>
-      <a href="/">← Tiếp tục mua sắm</a>
+      <div
+        style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center;"
+      >
+        <a href="/">← Tiếp tục mua sắm</a>
+        <a
+          href="/orders/checkout"
+          style="padding: 10px 20px; background-color: #28a745; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold;"
+        >
+          Tiến hành đặt hàng →
+        </a>
+      </div>
     </div>
   {{else}}
     <p>Giỏ hàng của bạn đang trống.</p>
