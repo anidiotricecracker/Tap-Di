@@ -14,4 +14,8 @@ router.post("/books/edit/:id", adminController.postEditBook);
     // Xóa
 router.post("/books/delete/:id", adminController.postDeleteBook);
 
+// Quản lí đơn hàng
+router.get("/orders", adminController.getManageOrdersPage);
+router.post("/orders/update-status/:id", adminController.postUpdateOrderStatus);
+
 module.exports = router;

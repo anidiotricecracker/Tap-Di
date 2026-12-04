@@ -1,0 +1,53 @@
+<div class="container">
+    <h2>Quản lý Đơn hàng (Admin)</h2>
+
+    {{#if orders.length}}
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #f2f2f2; text-align: left;">
+                    <th style="padding: 10px; border: 1px solid #ddd;">Mã đơn</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Khách hàng</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Chi tiết sách</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Tổng tiền</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Ngày đặt</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Trạng thái & Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each orders}}
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;">#{{this.id}}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <div><strong>Email:</strong> {{this.user_email}}</div>
+                            <div><strong>SĐT:</strong> {{this.phone}}</div>
+                            <div><strong>Địa chỉ:</strong> {{this.shipping_address}}</div>
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <ul style="margin: 0; padding-left: 18px;">
+                                {{#each this.items}}
+                                    <li>{{this.book_title}} (x{{this.quantity}})</li>
+                                {{/each}}
+                            </ul>
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>{{this.total_amount}} đ</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">{{this.created_at}}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <form action="/admin/orders/update-status/{{this.id}}" method="POST">
+                                <select name="status">
+                                    <option value="pending" {{#if this.isPending}}selected{{/if}}>pending (Chờ xác nhận)</option>
+                                    <option value="confirmed" {{#if this.isConfirmed}}selected{{/if}}>confirmed (Đã xác nhận)</option>
+                                    <option value="shipping" {{#if this.isShipping}}selected{{/if}}>shipping (Đang giao)</option>
+                                    <option value="completed" {{#if this.isCompleted}}selected{{/if}}>completed (Hoàn thành)</option>
+                                    <option value="cancelled" {{#if this.isCancelled}}selected{{/if}}>cancelled (Đã hủy)</option>
+                                </select>
+                                <button type="submit">Cập nhật</button>
+                            </form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    {{else}}
+        <p>Hệ thống chưa có đơn hàng nào.</p>
+    {{/if}}
+</div>

@@ -1,0 +1,46 @@
+<div class="container">
+    <h2>Lịch sử đơn hàng của tôi</h2>
+
+    {{#if orders.length}}
+        {{#each orders}}
+            <div class="order-card" style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 6px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                    <div>
+                        <strong>Mã đơn: #{{this.id}}</strong> | 
+                        <span>Ngày đặt: {{this.created_at}}</span>
+                    </div>
+                    <div>
+                        Trạng thái: <strong>{{this.status}}</strong>
+                    </div>
+                </div>
+
+                <p style="margin: 10px 0;"><strong>Địa chỉ giao hàng:</strong> {{this.shipping_address}}</p>
+
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                    <thead>
+                        <tr style="background-color: #f8f8f8; text-align: left;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Tên sách</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Số lượng</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Đơn giá</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each this.items}}
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ddd;">{{this.book_title}}</td>
+                                <td style="padding: 8px; border: 1px solid #ddd;">{{this.quantity}}</td>
+                                <td style="padding: 8px; border: 1px solid #ddd;">{{this.price}} đ</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+
+                <p style="text-align: right; margin-top: 10px; font-size: 1.1em;">
+                    <strong>Tổng tiền: {{this.total_amount}} đ</strong>
+                </p>
+            </div>
+        {{/each}}
+    {{else}}
+        <p>Bạn chưa có đơn hàng nào. <a href="/">Mua sắm ngay!</a></p>
+    {{/if}}
+</div>

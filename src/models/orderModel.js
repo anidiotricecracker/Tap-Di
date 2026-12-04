@@ -63,6 +63,63 @@ async function createOrder(orderData, cartItems) {
     }
 }
 
+// Lấy danh sách đơn hàng của 1 khách hàng kèm danh sách sách bên trong
+async function getOrdersByUserId(userId) {
+    const selectOrdersSql = 'SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC';
+    const [orders] = await pool.query(selectOrdersSql, [userId]);
+
+    const selectItemsSql = `
+        SELECT order_items.*, books.title AS title
+        FROM order_items
+        LEFT JOIN books ON order_items.book_id = books.id
+        WHERE order_items.order_id = ?
+    `;
+
+    for (let i = 0; i < orders.length; i++) {
+        const currentOrder = orders[i];
+        const [items] = await pool.query(selectItemsSql, [currentOrder.id]);
+        currentOrder.items = items;
+    }
+
+    return orders;
+}
+
+// Lấy toàn bộ đơn hàng cho Admin kèm email tài khoản đặt và danh sách sách
+async function getAllOrders() {
+    const selectAllOrdersSql = `
+        SELECT orders.*, users.email AS user_email
+        FROM orders
+        LEFT JOIN users ON orders.user_id = users.id
+        ORDER BY orders.created_at DESC
+    `;
+    const [orders] = await pool.query(selectAllOrdersSql);
+
+    const selectItemsSql = `
+        SELECT order_items.*, books.title AS title
+        FROM order_items
+        LEFT JOIN books ON order_items.book_id = books.id
+        WHERE order_items.order_id = ?
+    `;
+
+    for (let i = 0; i < orders.length; i++) {
+        const currentOrder = orders[i];
+        const [items] = await pool.query(selectItemsSql, [currentOrder.id]);
+        currentOrder.items = items;
+    }
+
+    return orders;
+}
+
+// Cập nhật trạng thái đơn hàng
+async function updateOrderStatus(orderId, status) {
+    const updateStatusSql = 'UPDATE orders SET status = ? WHERE id = ?';
+    const [result] = await pool.query(updateStatusSql, [status, orderId]);
+    return result.affectedRows;
+}
+
 module.exports = {
-    createOrder
+    createOrder,
+    getOrdersByUserId,
+    getAllOrders,
+    updateOrderStatus
 };

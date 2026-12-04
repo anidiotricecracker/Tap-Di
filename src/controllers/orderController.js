@@ -98,7 +98,29 @@ async function postCheckout(req, res) {
     }
 }
 
+// [GET] /orders/my-orders
+async function getMyOrdersPage(req, res) {
+    if (!req.session.user) {
+        return res.redirect('/auth/login');
+    }
+
+    try {
+        const userId = req.session.user.id;
+        const orders = await orderModel.getOrdersByUserId(userId);
+
+        res.render('myOrders', {
+            title: 'Đơn hàng của tôi',
+            user: req.session.user,
+            orders: orders
+        });
+    } catch (error) {
+        console.error('Lỗi khi tải lịch sử đơn hàng:', error);
+        res.status(500).send('Có lỗi xảy ra khi tải lịch sử đơn hàng!');
+    }
+}
+
 module.exports = {
     getCheckoutPage,
-    postCheckout
+    postCheckout,
+    getMyOrdersPage
 };

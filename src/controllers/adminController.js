@@ -1,6 +1,7 @@
 // Điều phối thao tác của người bán
 const bookModel = require("../models/bookModel");
 const categoryModel = require("../models/categoryModel");
+const orderModel = require("../models/orderModel");
 
 // 1. Hiển thị form thêm sách mới (GET /admin/books/add)
 async function getAddBookPage(req, res) {
@@ -162,6 +163,57 @@ async function postDeleteBook(req, res) {
   }
 }
 
+// 7. Hiển thị danh sách toàn bộ đơn hàng cho Admin (GET /admin/orders)
+async function getManageOrdersPage(req, res) {
+  try {
+    const orders = await orderModel.getAllOrders();
+
+    // Gắn cờ trạng thái giống cách làm isSelected ở getEditBookPage
+    for (let i = 0; i < orders.length; i++) {
+      const currentOrder = orders[i];
+      currentOrder.isPending = currentOrder.status === "pending";
+      currentOrder.isConfirmed = currentOrder.status === "confirmed";
+      currentOrder.isShipping = currentOrder.status === "shipping";
+      currentOrder.isCompleted = currentOrder.status === "completed";
+      currentOrder.isCancelled = currentOrder.status === "cancelled";
+    }
+
+    res.render("admin/manageOrders", {
+      title: "Quản lý Đơn hàng",
+      orders: orders,
+    });
+  } catch (error) {
+    console.error("Lỗi khi tải trang quản lý đơn hàng:", error);
+    res.status(500).send("Lỗi máy chủ nội bộ");
+  }
+}
+
+// 8. Xử lý cập nhật trạng thái đơn hàng (POST /admin/orders/update-status/:id)
+async function postUpdateOrderStatus(req, res) {
+  try {
+    const orderId = req.params.id;
+    const status = req.body.status;
+
+    const validStatuses = [
+      "pending",
+      "confirmed",
+      "shipping",
+      "completed",
+      "cancelled",
+    ];
+
+    if (!validStatuses.includes(status)) {
+      return res.status(400).send("Trạng thái đơn hàng không hợp lệ!");
+    }
+
+    await orderModel.updateOrderStatus(orderId, status);
+    res.redirect("/admin/orders");
+  } catch (error) {
+    console.error("Lỗi khi cập nhật trạng thái đơn hàng:", error);
+    res.status(500).send("Lỗi máy chủ khi cập nhật đơn hàng");
+  }
+}
+
 // Export các hàm xử lý
 module.exports = {
   getAddBookPage,
@@ -170,4 +222,6 @@ module.exports = {
   getEditBookPage,
   postEditBook,
   postDeleteBook,
+  getManageOrdersPage,
+  postUpdateOrderStatus,
 };
