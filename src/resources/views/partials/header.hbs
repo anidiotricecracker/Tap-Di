@@ -22,6 +22,10 @@
       <li class="menu-item"><a href="/cart">Giỏ hàng ({{cartCount}})</a></li>
       {{#if user}}
         <li class="menu-item"><span>Xin chào, {{user.full_name}}</span></li>
+        {{#if isAdmin}}
+          <li class="menu-item"><a href="/admin/books">Quản lý Sách</a></li>
+          <li class="menu-item"><a href="/admin/orders">Quản lý Đơn hàng</a></li>
+        {{/if}}
         <li class="menu-item"><a href="/orders/my-orders">Đơn hàng của tôi</a></li>
         <li class="menu-item"><a href="/auth/logout">Đăng xuất</a></li>
       {{else}}

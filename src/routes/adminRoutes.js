@@ -1,6 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const adminController = require("../controllers/adminController");
+const authMiddleware = require("../middlewares/authMiddleware");
+
+// Áp dụng middleware kiểm tra đăng nhập và quyền admin cho toàn bộ route bên dưới
+router.use(authMiddleware.isAuthenticated, authMiddleware.isAdmin);
 
 // Thêm sách
 router.get("/books/add", adminController.getAddBookPage);

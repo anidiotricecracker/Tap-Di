@@ -16,12 +16,15 @@ application.use(
     secret: "bookstore_secret_key",
     resave: false,
     saveUninitialized: false,
-  })
+  }),
 );
 
 // 2. Middleware truyền biến dùng chung xuống toàn bộ file .hbs
 application.use(function (request, response, next) {
   response.locals.user = request.session.user || null;
+  response.locals.isAdmin = Boolean(
+    request.session.user && request.session.user.role === "admin",
+  );
 
   const cart = request.session.cart || [];
   response.locals.cartCount = cart.reduce(function (sum, item) {
@@ -39,7 +42,7 @@ application.engine(
     defaultLayout: "main",
     layoutsDir: path.join(__dirname, "resources", "views", "layouts"),
     partialsDir: path.join(__dirname, "resources", "views", "partials"),
-  })
+  }),
 );
 application.set("view engine", "hbs");
 application.set("views", path.join(__dirname, "resources", "views"));
