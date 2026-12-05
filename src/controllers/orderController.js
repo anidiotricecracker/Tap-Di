@@ -41,6 +41,7 @@ async function postCheckout(req, res) {
     const customerName = (req.body.customer_name || '').trim();
     const customerPhone = (req.body.customer_phone || '').trim();
     const shippingAddress = (req.body.shipping_address || '').trim();
+    const paymentMethod = req.body.payment_method === 'bank_transfer' ? 'bank_transfer' : 'cod';
     const totalAmount = calculateCartTotal(cart);
 
     // Kiểm tra dữ liệu đầu vào
@@ -55,7 +56,8 @@ async function postCheckout(req, res) {
                 customer_name: customerName,
                 customer_phone: customerPhone,
                 shipping_address: shippingAddress
-            }
+            },
+            isBankTransferSelected: paymentMethod === 'bank_transfer'
         });
     }
 
@@ -65,7 +67,8 @@ async function postCheckout(req, res) {
             customer_name: customerName,
             customer_phone: customerPhone,
             shipping_address: shippingAddress,
-            total_amount: totalAmount
+            total_amount: totalAmount,
+            payment_method: paymentMethod
         };
 
         const orderId = await orderModel.createOrder(orderData, cart);
@@ -78,7 +81,8 @@ async function postCheckout(req, res) {
             orderSuccess: true,
             orderId: orderId,
             customerName: customerName,
-            totalPrice: totalAmount
+            totalPrice: totalAmount,
+            isBankTransfer: paymentMethod === 'bank_transfer'
         });
     } catch (error) {
         console.error('Lỗi khi tạo đơn hàng:', error);
@@ -93,7 +97,8 @@ async function postCheckout(req, res) {
                 customer_name: customerName,
                 customer_phone: customerPhone,
                 shipping_address: shippingAddress
-            }
+            },
+            isBankTransferSelected: paymentMethod === 'bank_transfer'
         });
     }
 }
@@ -108,6 +113,14 @@ async function getMyOrdersPage(req, res) {
         const userId = req.session.user.id;
         const orders = await orderModel.getOrdersByUserId(userId);
 
+        for (let i = 0; i < orders.length; i++) {
+            const currentOrder = orders[i];
+            currentOrder.isBankTransfer = currentOrder.payment_method === 'bank_transfer';
+            currentOrder.isUnpaid = currentOrder.payment_status === 'unpaid';
+            currentOrder.isWaitingConfirm = currentOrder.payment_status === 'waiting_confirm';
+            currentOrder.isPaid = currentOrder.payment_status === 'paid';
+        }
+
         res.render('myOrders', {
             title: 'Đơn hàng của tôi',
             user: req.session.user,
@@ -119,8 +132,27 @@ async function getMyOrdersPage(req, res) {
     }
 }
 
+// [POST] /orders/confirm-transfer/:id
+async function postConfirmTransfer(req, res) {
+    if (!req.session.user) {
+        return res.redirect('/auth/login');
+    }
+
+    try {
+        const orderId = req.params.id;
+        const userId = req.session.user.id;
+
+        await orderModel.confirmCustomerTransfer(orderId, userId);
+        return res.redirect('/orders/my-orders');
+    } catch (error) {
+        console.error('Lỗi khi xác nhận chuyển khoản:', error);
+        return res.status(500).send('Có lỗi xảy ra khi xác nhận thanh toán!');
+    }
+}
+
 module.exports = {
     getCheckoutPage,
     postCheckout,
-    getMyOrdersPage
+    getMyOrdersPage,
+    postConfirmTransfer
 };

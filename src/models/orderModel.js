@@ -6,10 +6,10 @@ async function createOrder(orderData, cartItems) {
   try {
     await connection.beginTransaction();
 
-    // 1. Lưu thông tin chung của đơn hàng vào bảng orders
+    // 1. Lưu thông tin chung của đơn hàng vào bảng orders (có thêm payment_method)
     const insertOrderSql = `
-            INSERT INTO orders (user_id, customer_name, customer_phone, shipping_address, total_amount)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO orders (user_id, customer_name, customer_phone, shipping_address, total_amount, payment_method)
+            VALUES (?, ?, ?, ?, ?, ?)
         `;
     const orderParams = [
       orderData.user_id,
@@ -17,6 +17,7 @@ async function createOrder(orderData, cartItems) {
       orderData.customer_phone,
       orderData.shipping_address,
       orderData.total_amount,
+      orderData.payment_method || "cod",
     ];
 
     const [orderResult] = await connection.query(insertOrderSql, orderParams);
@@ -126,9 +127,29 @@ async function updateOrderStatus(orderId, status) {
   return result.affectedRows;
 }
 
+// Khách hàng xác nhận đã chuyển khoản (chỉ áp dụng cho đơn của chính user đó và đang unpaid)
+async function confirmCustomerTransfer(orderId, userId) {
+  const sql = `
+        UPDATE orders
+        SET payment_status = 'waiting_confirm'
+        WHERE id = ? AND user_id = ? AND payment_method = 'bank_transfer' AND payment_status = 'unpaid'
+    `;
+  const [result] = await pool.query(sql, [orderId, userId]);
+  return result.affectedRows;
+}
+
+// Admin cập nhật trạng thái thanh toán (unpaid / waiting_confirm / paid)
+async function updatePaymentStatus(orderId, paymentStatus) {
+  const sql = "UPDATE orders SET payment_status = ? WHERE id = ?";
+  const [result] = await pool.query(sql, [paymentStatus, orderId]);
+  return result.affectedRows;
+}
+
 module.exports = {
   createOrder,
   getOrdersByUserId,
   getAllOrders,
   updateOrderStatus,
+  confirmCustomerTransfer,
+  updatePaymentStatus,
 };

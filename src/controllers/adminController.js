@@ -186,7 +186,6 @@ async function getManageOrdersPage(req, res) {
   try {
     const orders = await orderModel.getAllOrders();
 
-    // Gắn cờ trạng thái giống cách làm isSelected ở getEditBookPage
     for (let i = 0; i < orders.length; i++) {
       const currentOrder = orders[i];
       currentOrder.isPending = currentOrder.status === "pending";
@@ -194,6 +193,11 @@ async function getManageOrdersPage(req, res) {
       currentOrder.isShipping = currentOrder.status === "shipping";
       currentOrder.isCompleted = currentOrder.status === "completed";
       currentOrder.isCancelled = currentOrder.status === "cancelled";
+
+      currentOrder.isBankTransfer = currentOrder.payment_method === "bank_transfer";
+      currentOrder.isUnpaid = currentOrder.payment_status === "unpaid";
+      currentOrder.isWaitingConfirm = currentOrder.payment_status === "waiting_confirm";
+      currentOrder.isPaid = currentOrder.payment_status === "paid";
     }
 
     res.render("admin/manageOrders", {
@@ -232,6 +236,26 @@ async function postUpdateOrderStatus(req, res) {
   }
 }
 
+// 9. Xử lý cập nhật trạng thái thanh toán (POST /admin/orders/update-payment/:id)
+async function postUpdatePaymentStatus(req, res) {
+  try {
+    const orderId = req.params.id;
+    const paymentStatus = req.body.payment_status;
+
+    const validPaymentStatuses = ["unpaid", "waiting_confirm", "paid"];
+
+    if (!validPaymentStatuses.includes(paymentStatus)) {
+      return res.status(400).send("Trạng thái thanh toán không hợp lệ!");
+    }
+
+    await orderModel.updatePaymentStatus(orderId, paymentStatus);
+    res.redirect("/admin/orders");
+  } catch (error) {
+    console.error("Lỗi khi cập nhật trạng thái thanh toán:", error);
+    res.status(500).send("Lỗi máy chủ khi cập nhật thanh toán");
+  }
+}
+
 // Export các hàm xử lý
 module.exports = {
   getAddBookPage,
@@ -242,4 +266,5 @@ module.exports = {
   postDeleteBook,
   getManageOrdersPage,
   postUpdateOrderStatus,
+  postUpdatePaymentStatus,
 };

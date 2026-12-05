@@ -21,5 +21,6 @@ router.post("/books/delete/:id", adminController.postDeleteBook);
 // Quản lí đơn hàng
 router.get("/orders", adminController.getManageOrdersPage);
 router.post("/orders/update-status/:id", adminController.postUpdateOrderStatus);
+router.post('/orders/update-payment/:id', adminController.postUpdatePaymentStatus);
 
 module.exports = router;

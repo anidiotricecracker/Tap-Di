@@ -80,3 +80,11 @@ FROM books
 LEFT JOIN categories ON books.category_id = categories.id;
 UPDATE books SET category_id = 2 WHERE category_id = 7;
 DELETE FROM categories WHERE id IN (6, 7);
+USE bookstore_db;
+
+ALTER TABLE orders
+ADD COLUMN payment_method ENUM('cod', 'bank_transfer') NOT NULL DEFAULT 'cod' AFTER total_amount;
+USE bookstore_db;
+
+ALTER TABLE orders
+ADD COLUMN payment_status ENUM('unpaid', 'waiting_confirm', 'paid') NOT NULL DEFAULT 'unpaid' AFTER payment_method;

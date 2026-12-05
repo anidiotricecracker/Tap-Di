@@ -5,7 +5,34 @@
             <p>Cảm ơn <strong>{{customerName}}</strong> đã đặt sách tại cửa hàng.</p>
             <p>Mã đơn hàng của bạn là: <strong>#{{orderId}}</strong></p>
             <p>Tổng thanh toán: <strong>{{totalPrice}} VNĐ</strong></p>
+
+            {{#if isBankTransfer}}
+                <div style="margin: 20px auto; padding: 20px; max-width: 420px; background-color: #ffffff; color: #333; border: 1px solid #b8daff; border-radius: 8px;">
+                    <h3 style="margin-top: 0; color: #004085;">Quét mã QR để thanh toán</h3>
+                    <img
+                        src="https://img.vietqr.io/image/MB-0933423980-compact2.png?amount={{totalPrice}}&addInfo=TAPDI%20DH{{orderId}}"
+                        alt="Mã QR thanh toán đơn hàng #{{orderId}}"
+                        style="width: 240px; height: auto; margin: 10px 0;"
+                    />
+                    <div style="text-align: left; font-size: 0.95em; line-height: 1.6; border-top: 1px dashed #ccc; padding-top: 10px;">
+                        <p style="margin: 4px 0;"><strong>Ngân hàng:</strong> MBBank (Ngân hàng Quân Đội)</p>
+                        <p style="margin: 4px 0;"><strong>Số tài khoản:</strong> 0933423980</p>
+                        <p style="margin: 4px 0;"><strong>Số tiền:</strong> {{totalPrice}} VNĐ</p>
+                        <p style="margin: 4px 0;"><strong>Nội dung chuyển khoản:</strong> <span style="color: #d9534f; font-weight: bold;">TAPDI DH{{orderId}}</span></p>
+                    </div>
+
+                    <form action="/orders/confirm-transfer/{{orderId}}" method="POST" style="margin-top: 15px;">
+                        <button type="submit" style="width: 100%; padding: 10px 16px; background-color: #007bff; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
+                            Tôi đã chuyển khoản
+                        </button>
+                    </form>
+                </div>
+            {{/if}}
+
             <div style="margin-top: 20px;">
+                <a href="/orders/my-orders" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 4px; margin-right: 10px;">
+                    Xem đơn hàng của tôi
+                </a>
                 <a href="/" style="display: inline-block; padding: 10px 20px; background-color: #155724; color: #fff; text-decoration: none; border-radius: 4px;">
                     Quay về trang chủ
                 </a>
@@ -60,6 +87,22 @@
                             required
                             style="width: 100%; padding: 8px; box-sizing: border-box;"
                         >{{formData.shipping_address}}</textarea>
+                    </div>
+
+                    <div style="margin-bottom: 20px; padding: 12px; border: 1px solid #ddd; border-radius: 4px; background-color: #fafafa;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">Phương thức thanh toán *</label>
+                        <div style="margin-bottom: 8px;">
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="payment_method" value="cod" {{#unless isBankTransferSelected}}checked{{/unless}}>
+                                Thanh toán khi nhận hàng (COD)
+                            </label>
+                        </div>
+                        <div>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="payment_method" value="bank_transfer" {{#if isBankTransferSelected}}checked{{/if}}>
+                                Thanh toán ngay qua Chuyển khoản / Mã QR
+                            </label>
+                        </div>
                     </div>
 
                     <div style="display: flex; gap: 10px; align-items: center;">

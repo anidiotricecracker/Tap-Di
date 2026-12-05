@@ -14,7 +14,35 @@
                     </div>
                 </div>
 
-                <p style="margin: 10px 0;"><strong>Địa chỉ giao hàng:</strong> {{this.shipping_address}}</p>
+                <p style="margin: 10px 0 4px;">
+                    <strong>Thanh toán:</strong>
+                    {{#if this.isBankTransfer}}
+                        <span style="color: #004085; font-weight: bold;">Chuyển khoản QR</span>
+                        —
+                        {{#if this.isPaid}}
+                            <span style="color: #155724; font-weight: bold;">Đã thanh toán</span>
+                        {{else if this.isWaitingConfirm}}
+                            <span style="color: #856404; font-weight: bold;">Chờ Admin xác nhận tiền</span>
+                        {{else}}
+                            <span style="color: #721c24; font-weight: bold;">Chưa thanh toán</span>
+                            <form action="/orders/confirm-transfer/{{this.id}}" method="POST" style="display: inline; margin-left: 8px;">
+                                <button type="submit" style="padding: 4px 10px; background-color: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer;">
+                                    Tôi đã chuyển khoản
+                                </button>
+                            </form>
+                        {{/if}}
+                    {{else}}
+                        <span>Thanh toán khi nhận hàng (COD)</span>
+                        —
+                        {{#if this.isPaid}}
+                            <span style="color: #155724; font-weight: bold;">Đã thanh toán</span>
+                        {{else}}
+                            <span>Chưa thanh toán</span>
+                        {{/if}}
+                    {{/if}}
+                </p>
+                
+                <p style="margin: 4px 0 10px;"><strong>Địa chỉ giao hàng:</strong> {{this.shipping_address}}</p>
 
                 <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
                     <thead>
@@ -27,7 +55,7 @@
                     <tbody>
                         {{#each this.items}}
                             <tr>
-                                <td style="padding: 8px; border: 1px solid #ddd;">{{this.book_title}}</td>
+                                <td style="padding: 8px; border: 1px solid #ddd;">{{this.title}}</td>
                                 <td style="padding: 8px; border: 1px solid #ddd;">{{this.quantity}}</td>
                                 <td style="padding: 8px; border: 1px solid #ddd;">{{this.price}} đ</td>
                             </tr>
