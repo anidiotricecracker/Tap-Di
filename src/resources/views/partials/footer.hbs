@@ -1,4 +1,64 @@
-<footer>
-  <hr />
-  <p>&copy; 2026 - Bản quyền thuộc về A</p>
+<footer class="site-footer">
+  <div class="container">
+    <!-- Lưới 4 cột thông tin -->
+    <div class="footer-grid">
+      <!-- Cột 1: Liên hệ -->
+      <div>
+        <h3 class="footer-col-title">Liên hệ</h3>
+        <ul class="footer-list">
+          <li>✉️ hotro@tapdibookstore.vn</li>
+          <li>📞 0933 423 980</li>
+          <li>📍 Khu đô thị Đại học, Hà Nội</li>
+        </ul>
+      </div>
+
+      <!-- Cột 2: Danh mục -->
+      <div>
+        <h3 class="footer-col-title">Danh mục</h3>
+        <ul class="footer-list">
+          <li><a href="/">Tất cả sách</a></li>
+          {{#each categories}}
+            <li><a href="/?category={{this.id}}">{{this.name}}</a></li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <!-- Cột 3: Tài khoản & Đơn hàng (chỉ dùng link thật) -->
+      <div>
+        <h3 class="footer-col-title">Tài khoản</h3>
+        <ul class="footer-list">
+          <li><a href="/cart">Giỏ hàng của bạn</a></li>
+          {{#if user}}
+            <li><a href="/orders/my-orders">Đơn hàng của tôi</a></li>
+            <li><a href="/auth/logout">Đăng xuất</a></li>
+          {{else}}
+            <li><a href="/auth/login">Đăng nhập</a></li>
+            <li><a href="/auth/register">Đăng ký thành viên</a></li>
+          {{/if}}
+        </ul>
+      </div>
+
+      <!-- Cột 4: Giới thiệu đồ án -->
+      <div>
+        <h3 class="footer-col-title">Về Tập Đi</h3>
+        <ul class="footer-list">
+          <li>Nhà sách trực tuyến tối giản</li>
+          <li>Giờ mở cửa: 08:00 - 21:00</li>
+          <li>Giao hàng toàn quốc</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Khu vực bản quyền chia đôi bởi đường kẻ dọc giống web mẫu -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        &copy; 2026 TẬP ĐI BOOKSTORE
+      </div>
+      <div class="footer-legal">
+        <strong>NHÀ SÁCH TRỰC TUYẾN TẬP ĐI</strong><br>
+        Đồ án môn Phát triển Ứng dụng Web — Node.js, Express &amp; MySQL<br>
+        Email: hotro@tapdibookstore.vn | Website: localhost:4001
+      </div>
+    </div>
+  </div>
 </footer>

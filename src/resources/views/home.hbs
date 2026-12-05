@@ -1,26 +1,48 @@
-<body>
-  <div>
-    <span>Danh mục: </span>
-    {{#each categories}}
-      |
-      <a href="/?category={{this.id}}">{{this.name}}</a>
+<div class="page-header">
+  <h1 class="page-title">Danh sách Sách trong Cửa Hàng</h1>
+  {{#if currentKeyword}}
+    <span class="user-greeting">Kết quả tìm kiếm cho: <strong>"{{currentKeyword}}"</strong></span>
+  {{/if}}
+</div>
+
+<!-- Lưới thẻ sách -->
+{{#if books.length}}
+  <div class="book-grid">
+    {{#each books}}
+      <article class="book-card">
+        <a href="/books/{{this.id}}" class="book-cover-link">
+          {{#if this.image_url}}
+            <img src="{{this.image_url}}" alt="{{this.title}}" class="book-cover-img" />
+          {{else}}
+            <div class="book-cover-placeholder">
+              <span class="book-cover-tag">{{this.category_name}}</span>
+              <span class="book-cover-title">{{this.title}}</span>
+              <span class="book-cover-author">{{this.author}}</span>
+            </div>
+          {{/if}}
+        </a>
+
+        <div class="book-body">
+          <div class="book-category">{{this.category_name}}</div>
+          <h2 class="book-title">
+            <a href="/books/{{this.id}}">{{this.title}}</a>
+          </h2>
+          <div class="book-author">Tác giả: {{this.author}}</div>
+
+          <div class="book-footer">
+            <span class="book-price">{{this.price}} VNĐ</span>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <a href="/books/{{this.id}}" class="btn btn-outline btn-sm btn-block">Xem chi tiết</a>
+          </div>
+        </div>
+      </article>
     {{/each}}
-    |
   </div>
-  <hr />
-  <h1>Danh sách Sách trong Cửa Hàng</h1>
-  <hr />
-  {{#each books}}
-    <div>
-      <h3>
-        <a href="/books/{{this.id}}">{{this.title}}</a>
-      </h3>
-      <p>Tác giả: {{this.author}}</p>
-      <p>Giá bán: {{this.price}} VNĐ</p>
-      <p>Danh mục: {{this.category_name}}</p>
-    </div>
-    <hr />
-  {{else}}
+{{else}}
+  <div class="empty-state">
     <p>Không tìm thấy cuốn sách nào phù hợp</p>
-  {{/each}}
-</body>
+    <a href="/" class="btn btn-primary">Xem tất cả sách</a>
+  </div>
+{{/if}}

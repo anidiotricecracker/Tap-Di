@@ -1,35 +1,69 @@
-<div class="book-detail">
-  <h1>{{this.book.title}}</h1>
-  <p><strong>Tác giả:</strong> {{this.book.author}}</p>
-  <p><strong>Danh mục:</strong> {{this.book.category_name}}</p>
-  <p><strong>Giá bán:</strong> {{this.book.price}} VNĐ</p>
-  <p><strong>Số lượng còn lại:</strong> {{this.book.stock}} cuốn</p>
+<div class="breadcrumb">
+  <a href="/">TRANG CHỦ</a> &nbsp;/&nbsp;
+  <span>{{this.book.category_name}}</span> &nbsp;/&nbsp;
+  <strong>{{this.book.title}}</strong>
+</div>
 
-  {{#if this.book.stock}}
-    <form
-      action="/cart/add/{{this.book.id}}"
-      method="POST"
-      style="margin: 12px 0;"
-    >
-      <label for="quantity"><strong>Số lượng mua:</strong></label>
-      <input
-        type="number"
-        id="quantity"
-        name="quantity"
-        value="1"
-        min="1"
-        max="{{this.book.stock}}"
-        required
-      />
-      <button type="submit">Thêm vào giỏ hàng</button>
-    </form>
+<div class="detail-layout">
+  <!-- Cột trái: Khung bìa sách tỷ lệ 3:4 (ảnh thật hoặc bìa chữ dự phòng) -->
+  {{#if this.book.image_url}}
+    <div class="detail-cover-img-box">
+      <img src="{{this.book.image_url}}" alt="{{this.book.title}}" class="detail-cover-img" />
+    </div>
   {{else}}
-    <p style="color: red; font-weight: bold;">Tạm hết hàng</p>
+    <div class="detail-cover">
+      <span class="book-cover-tag">{{this.book.category_name}}</span>
+      <div class="detail-cover-title">{{this.book.title}}</div>
+      <span class="book-cover-author">Tác giả: {{this.book.author}}</span>
+    </div>
   {{/if}}
 
-  <hr />
-  <h3>Mô tả sách:</h3>
-  <p>{{this.book.description}}</p>
-  <br />
-  <a href="/">← Quay lại trang chủ</a>
+  <!-- Cột phải: Thông tin chi tiết & Nút thêm vào giỏ -->
+  <div>
+    <h1 class="detail-title">{{this.book.title}}</h1>
+    <div class="detail-price">{{this.book.price}} VNĐ</div>
+    <p class="detail-note">
+      Tác giả: {{this.book.author}} | Số lượng còn lại: {{this.book.stock}} cuốn
+    </p>
+
+    {{#if this.book.stock}}
+      <form action="/cart/add/{{this.book.id}}" method="POST" class="detail-actions">
+        <label for="quantity" class="form-label">Số lượng mua:</label>
+        <input
+          type="number"
+          id="quantity"
+          name="quantity"
+          class="qty-input"
+          value="1"
+          min="1"
+          max="{{this.book.stock}}"
+          required
+        />
+        <button type="submit" class="btn-mime">Thêm vào giỏ hàng</button>
+      </form>
+    {{else}}
+      <div class="alert-error">Tạm hết hàng</div>
+    {{/if}}
+
+    <div class="detail-specs">
+      <div class="detail-spec-row">
+        <strong>Danh mục:</strong> {{this.book.category_name}}
+      </div>
+      <div class="detail-spec-row">
+        <strong>Tác giả:</strong> {{this.book.author}}
+      </div>
+      <div class="detail-spec-row">
+        <strong>Mô tả sách:</strong><br />
+        {{#if this.book.description}}
+          {{this.book.description}}
+        {{else}}
+          Chưa có mô tả chi tiết cho cuốn sách này.
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/" class="btn btn-outline btn-sm">← Quay lại trang chủ</a>
+    </div>
+  </div>
 </div>

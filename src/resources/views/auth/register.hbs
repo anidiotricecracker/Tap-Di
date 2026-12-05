@@ -1,28 +1,57 @@
-<div class="auth-container">
-  <h2>Đăng ký tài khoản</h2>
+<div class="page-banner">
+  <h1 class="page-banner-title">MY ACCOUNT</h1>
+</div>
+
+<div class="form-card">
+  <h2 class="form-card-title">Đăng ký tài khoản</h2>
 
   {{#if error}}
-    <p style="color: red;">{{error}}</p>
+    <div class="alert-error">{{error}}</div>
   {{/if}}
 
   <form action="/auth/register" method="POST">
-    <div>
-      <label for="full_name">Họ và tên:</label>
-      <input type="text" id="full_name" name="full_name" required />
+    <div class="form-group">
+      <label class="form-label" for="full_name">Họ và tên *</label>
+      <input
+        type="text"
+        id="full_name"
+        name="full_name"
+        class="form-control"
+        placeholder="Nguyễn Văn A"
+        required
+      />
     </div>
 
-    <div>
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required />
+    <div class="form-group">
+      <label class="form-label" for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control"
+        placeholder="nhapemail@example.com"
+        required
+      />
     </div>
 
-    <div>
-      <label for="password">Mật khẩu:</label>
-      <input type="password" id="password" name="password" required />
+    <div class="form-group">
+      <label class="form-label" for="password">Mật khẩu *</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+        placeholder="Tối thiểu 6 ký tự"
+        required
+      />
     </div>
 
-    <button type="submit">Đăng ký</button>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-block">Đăng ký</button>
+    </div>
   </form>
 
-  <p>Đã có tài khoản? <a href="/auth/login">Đăng nhập ngay</a></p>
+  <p class="form-footer-note">
+    Đã có tài khoản? <a href="/auth/login">Đăng nhập ngay</a>
+  </p>
 </div>

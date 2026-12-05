@@ -1,23 +1,45 @@
-<div class="auth-container">
-  <h2>Đăng nhập</h2>
+<div class="page-banner">
+  <h1 class="page-banner-title">MY ACCOUNT</h1>
+</div>
+
+<div class="form-card">
+  <h2 class="form-card-title">Đăng nhập</h2>
 
   {{#if error}}
-    <p style="color: red;">{{error}}</p>
+    <div class="alert-error">{{error}}</div>
   {{/if}}
 
   <form action="/auth/login" method="POST">
-    <div>
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required />
+    <div class="form-group">
+      <label class="form-label" for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control"
+        placeholder="nhapemail@example.com"
+        required
+      />
     </div>
 
-    <div>
-      <label for="password">Mật khẩu:</label>
-      <input type="password" id="password" name="password" required />
+    <div class="form-group">
+      <label class="form-label" for="password">Mật khẩu *</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+        placeholder="Nhập mật khẩu"
+        required
+      />
     </div>
 
-    <button type="submit">Đăng nhập</button>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+    </div>
   </form>
 
-  <p>Chưa có tài khoản? <a href="/auth/register">Đăng ký ngay</a></p>
+  <p class="form-footer-note">
+    Chưa có tài khoản? <a href="/auth/register">Đăng ký ngay</a>
+  </p>
 </div>

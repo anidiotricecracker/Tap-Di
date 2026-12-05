@@ -1,47 +1,96 @@
-<div class="admin-container">
-  <h2>Chỉnh sửa thông tin Sách</h2>
+<div class="page-header">
+  <h1 class="page-title">Chỉnh sửa thông tin Sách</h1>
+  <a href="/admin/books" class="btn btn-outline btn-sm">← Quay lại danh sách</a>
+</div>
+
+<div class="form-card form-card-wide">
+  <h2 class="form-card-title">Cập nhật: {{book.title}}</h2>
+
+  {{#if error}}
+    <div class="alert-error">{{error}}</div>
+  {{/if}}
 
   <form action="/admin/books/edit/{{book.id}}" method="POST">
-    <div style="margin-bottom: 12px;">
-      <label for="title">Tên sách (*):</label><br>
-      <input type="text" id="title" name="title" value="{{book.title}}" required style="width: 100%; max-width: 400px;">
+    <div class="form-group">
+      <label class="form-label" for="title">Tên sách (*)</label>
+      <input
+        type="text"
+        class="form-control"
+        id="title"
+        name="title"
+        value="{{book.title}}"
+        required
+      />
     </div>
 
-    <div style="margin-bottom: 12px;">
-      <label for="author">Tác giả (*):</label><br>
-      <input type="text" id="author" name="author" value="{{book.author}}" required style="width: 100%; max-width: 400px;">
+    <div class="form-group">
+      <label class="form-label" for="author">Tác giả (*)</label>
+      <input
+        type="text"
+        class="form-control"
+        id="author"
+        name="author"
+        value="{{book.author}}"
+        required
+      />
     </div>
 
-    <div style="margin-bottom: 12px;">
-      <label for="category_id">Danh mục (*):</label><br>
-      <select id="category_id" name="category_id" required style="width: 100%; max-width: 400px;">
+    <div class="form-group">
+      <label class="form-label" for="category_id">Danh mục (*)</label>
+      <select class="form-control" id="category_id" name="category_id" required>
         <option value="">-- Chọn danh mục --</option>
         {{#each categories}}
-          <option value="{{this.id}}" {{#if this.isSelected}}selected{{/if}}>
-            {{this.name}}
-          </option>
+          <option value="{{this.id}}" {{#if this.isSelected}}selected{{/if}}>{{this.name}}</option>
         {{/each}}
       </select>
     </div>
 
-    <div style="margin-bottom: 12px;">
-      <label for="price">Giá bán (*):</label><br>
-      <input type="number" id="price" name="price" value="{{book.price}}" min="0" step="1000" required style="width: 100%; max-width: 400px;">
+    <div class="form-group">
+      <label class="form-label" for="price">Giá bán (VNĐ) (*)</label>
+      <input
+        type="number"
+        class="form-control"
+        id="price"
+        name="price"
+        value="{{book.price}}"
+        min="0"
+        step="1000"
+        required
+      />
     </div>
 
-    <div style="margin-bottom: 12px;">
-      <label for="stock">Số lượng tồn kho:</label><br>
-      <input type="number" id="stock" name="stock" value="{{book.stock}}" min="0" style="width: 100%; max-width: 400px;">
+    <div class="form-group">
+      <label class="form-label" for="stock">Số lượng tồn kho</label>
+      <input
+        type="number"
+        class="form-control"
+        id="stock"
+        name="stock"
+        value="{{book.stock}}"
+        min="0"
+      />
     </div>
 
-    <div style="margin-bottom: 16px;">
-      <label for="description">Mô tả sách:</label><br>
-      <textarea id="description" name="description" rows="5" style="width: 100%; max-width: 400px;">{{book.description}}</textarea>
+    <div class="form-group">
+      <label class="form-label" for="image_url">Đường dẫn ảnh bìa</label>
+      <input
+        type="text"
+        class="form-control"
+        id="image_url"
+        name="image_url"
+        value="{{book.image_url}}"
+        placeholder="/images/ten-anh-sach.jpg"
+      />
     </div>
 
-    <div>
-      <button type="submit">Lưu cập nhật</button>
-      <a href="/admin/books" style="margin-left: 12px;">Hủy / Quay lại</a>
+    <div class="form-group">
+      <label class="form-label" for="description">Mô tả sách</label>
+      <textarea class="form-control" id="description" name="description" rows="5">{{book.description}}</textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Lưu cập nhật</button>
+      <a href="/admin/books" class="btn btn-outline">Hủy / Quay lại</a>
     </div>
   </form>
 </div>

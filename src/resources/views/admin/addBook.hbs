@@ -1,9 +1,18 @@
-<div class="container mt-4">
-  <h2>Thêm sách mới</h2>
+<div class="page-header">
+  <h1 class="page-title">Thêm Sách Mới</h1>
+  <a href="/admin/books" class="btn btn-outline btn-sm">← Quay lại danh sách</a>
+</div>
+
+<div class="form-card form-card-wide">
+  <h2 class="form-card-title">Thông tin sách mới</h2>
+
+  {{#if error}}
+    <div class="alert-error">{{error}}</div>
+  {{/if}}
 
   <form action="/admin/books/add" method="POST">
-    <div class="mb-3">
-      <label for="title" class="form-label">Tên sách (*)</label>
+    <div class="form-group">
+      <label class="form-label" for="title">Tên sách (*)</label>
       <input
         type="text"
         class="form-control"
@@ -13,8 +22,8 @@
       />
     </div>
 
-    <div class="mb-3">
-      <label for="author" class="form-label">Tác giả (*)</label>
+    <div class="form-group">
+      <label class="form-label" for="author">Tác giả (*)</label>
       <input
         type="text"
         class="form-control"
@@ -24,9 +33,9 @@
       />
     </div>
 
-    <div class="mb-3">
-      <label for="category_id" class="form-label">Danh mục (*)</label>
-      <select class="form-select" id="category_id" name="category_id" required>
+    <div class="form-group">
+      <label class="form-label" for="category_id">Danh mục (*)</label>
+      <select class="form-control" id="category_id" name="category_id" required>
         <option value="">-- Chọn danh mục --</option>
         {{#each categories}}
           <option value="{{this.id}}">{{this.name}}</option>
@@ -34,8 +43,8 @@
       </select>
     </div>
 
-    <div class="mb-3">
-      <label for="price" class="form-label">Giá bán (VNĐ) (*)</label>
+    <div class="form-group">
+      <label class="form-label" for="price">Giá bán (VNĐ) (*)</label>
       <input
         type="number"
         class="form-control"
@@ -47,8 +56,8 @@
       />
     </div>
 
-    <div class="mb-3">
-      <label for="stock" class="form-label">Số lượng tồn kho</label>
+    <div class="form-group">
+      <label class="form-label" for="stock">Số lượng tồn kho</label>
       <input
         type="number"
         class="form-control"
@@ -59,8 +68,19 @@
       />
     </div>
 
-    <div class="mb-3">
-      <label for="description" class="form-label">Mô tả sách</label>
+    <div class="form-group">
+      <label class="form-label" for="image_url">Đường dẫn ảnh bìa</label>
+      <input
+        type="text"
+        class="form-control"
+        id="image_url"
+        name="image_url"
+        placeholder="/images/ten-anh-sach.jpg"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="description">Mô tả sách</label>
       <textarea
         class="form-control"
         id="description"
@@ -69,7 +89,9 @@
       ></textarea>
     </div>
 
-    <button type="submit" class="btn btn-primary">Lưu sách mới</button>
-    <a href="/" class="btn btn-secondary">Hủy</a>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Lưu sách mới</button>
+      <a href="/admin/books" class="btn btn-outline">Hủy</a>
+    </div>
   </form>
 </div>

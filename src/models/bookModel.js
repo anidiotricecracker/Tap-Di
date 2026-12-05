@@ -47,8 +47,8 @@ async function getBookById(id) {
 // Thêm sách
 async function createBook(bookData) {
   const sql = `
-    INSERT INTO books (title, author, price, stock, description, category_id)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO books (title, author, price, stock, description, category_id, image_url)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
   `;
   const params = [
     bookData.title,
@@ -57,6 +57,7 @@ async function createBook(bookData) {
     bookData.stock,
     bookData.description,
     bookData.category_id,
+    bookData.image_url || null,
   ];
   const ketQua = await pool.query(sql, params);
   const result = ketQua[0];
@@ -67,7 +68,7 @@ async function createBook(bookData) {
 async function updateBook(id, bookData) {
   const sql = `
     UPDATE books 
-    SET title = ?, author = ?, price = ?, stock = ?, description = ?, category_id = ? 
+    SET title = ?, author = ?, price = ?, stock = ?, description = ?, category_id = ?, image_url = ? 
     WHERE id = ?
   `;
   const params = [
@@ -77,6 +78,7 @@ async function updateBook(id, bookData) {
     bookData.stock,
     bookData.description,
     bookData.category_id,
+    bookData.image_url || null,
     id,
   ];
   const ketQua = await pool.query(sql, params);

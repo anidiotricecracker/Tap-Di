@@ -2,6 +2,7 @@ const path = require("path");
 const express = require("express");
 const { engine } = require("express-handlebars");
 const session = require("express-session");
+const categoryModel = require("./models/categoryModel");
 
 const application = express();
 const port = 4001;
@@ -20,7 +21,7 @@ application.use(
 );
 
 // 2. Middleware truyền biến dùng chung xuống toàn bộ file .hbs
-application.use(function (request, response, next) {
+application.use(async function (request, response, next) {
   response.locals.user = request.session.user || null;
   response.locals.isAdmin = Boolean(
     request.session.user && request.session.user.role === "admin",
@@ -30,6 +31,12 @@ application.use(function (request, response, next) {
   response.locals.cartCount = cart.reduce(function (sum, item) {
     return sum + item.quantity;
   }, 0);
+
+  try {
+    response.locals.categories = await categoryModel.getAllCategories();
+  } catch (error) {
+    response.locals.categories = [];
+  }
 
   next();
 });

@@ -1,55 +1,51 @@
-<div class="admin-container">
-  <h2>Quản lý danh sách Sách</h2>
-
-  <div style="margin-bottom: 16px;">
-    <a href="/admin/books/add" class="btn btn-primary">+ Thêm sách mới</a>
-  </div>
-
-  <table
-    border="1"
-    cellpadding="8"
-    cellspacing="0"
-    style="width: 100%; border-collapse: collapse;"
-  >
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Tên sách</th>
-        <th>Danh mục</th>
-        <th>Giá</th>
-        <th>Tồn kho</th>
-        <th>Hành động</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{#each books}}
-        <tr>
-          <td>{{this.id}}</td>
-          <td>{{this.title}}</td>
-          <td>{{this.category_name}}</td>
-          <td>{{this.price}}</td>
-          <td>{{this.stock}}</td>
-          <td>
-            <a href="/admin/books/edit/{{this.id}}">Sửa</a>
-            |
-            <form
-              action="/admin/books/delete/{{this.id}}"
-              method="POST"
-              style="display:inline;"
-            >
-              <button
-                type="submit"
-                onclick="return confirm('Bạn có chắc muốn xóa sách này?')"
-              >Xóa</button>
-            </form>
-          </td>
-        </tr>
-      {{else}}
-        <tr>
-          <td colspan="6" style="text-align: center;">Chưa có cuốn sách nào
-            trong hệ thống.</td>
-        </tr>
-      {{/each}}
-    </tbody>
-  </table>
+<div class="page-header">
+  <h1 class="page-title">Quản lý danh sách Sách</h1>
+  <a href="/admin/books/add" class="btn btn-primary">+ Thêm sách mới</a>
 </div>
+
+{{#if books.length}}
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên sách</th>
+          <th>Tác giả</th>
+          <th>Danh mục</th>
+          <th>Giá bán</th>
+          <th>Tồn kho</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each books}}
+          <tr>
+            <td>{{this.id}}</td>
+            <td><strong>{{this.title}}</strong></td>
+            <td>{{this.author}}</td>
+            <td>{{this.category_name}}</td>
+            <td>{{this.price}} VNĐ</td>
+            <td>{{this.stock}}</td>
+            <td>
+              <div class="table-actions">
+                <a href="/admin/books/edit/{{this.id}}" class="btn btn-outline btn-sm">Sửa</a>
+                <form
+                  action="/admin/books/delete/{{this.id}}"
+                  method="POST"
+                  onsubmit="return confirm('Bạn có chắc chắn muốn xóa cuốn sách này không?');"
+                >
+                  <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="empty-state">
+    <p>Chưa có cuốn sách nào trong cửa hàng.</p>
+    <a href="/admin/books/add" class="btn btn-primary">+ Thêm sách đầu tiên</a>
+  </div>
+{{/if}}

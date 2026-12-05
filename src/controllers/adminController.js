@@ -17,7 +17,15 @@ async function getAddBookPage(req, res) {
 // 2. Xử lý lưu sách mới vào database (POST /admin/books/add)
 async function postAddBook(req, res) {
   try {
-    const { title, author, price, stock, description, category_id } = req.body;
+    const {
+      title,
+      author,
+      price,
+      stock,
+      description,
+      category_id,
+      image_url,
+    } = req.body;
 
     // Ép kiểu dữ liệu từ String sang Number
     const numPrice = Number(price);
@@ -50,6 +58,7 @@ async function postAddBook(req, res) {
       stock: numStock,
       description: description ? description.trim() : "",
       category_id: numCategoryId,
+      image_url: image_url && image_url.trim() !== "" ? image_url.trim() : null,
     });
 
     // Chuyển hướng về trang quản lý sách của Admin
@@ -111,7 +120,15 @@ async function getEditBookPage(req, res) {
 async function postEditBook(req, res) {
   try {
     const id = req.params.id;
-    const { title, author, price, stock, description, category_id } = req.body;
+    const {
+      title,
+      author,
+      price,
+      stock,
+      description,
+      category_id,
+      image_url,
+    } = req.body;
 
     // Ép kiểu và kiểm tra dữ liệu tương tự postAddBook
     const numPrice = Number(price);
@@ -142,6 +159,7 @@ async function postEditBook(req, res) {
       stock: numStock,
       description: description ? description.trim() : "",
       category_id: numCategoryId,
+      image_url: image_url && image_url.trim() !== "" ? image_url.trim() : null,
     });
 
     res.redirect("/admin/books");

@@ -3,16 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tập Đi</title>
-    <link rel="stylesheet" href="/css/app.css">
+    <title>{{#if title}}{{title}} - {{/if}}Tập Đi</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS hệ thống -->
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div class="app">
-        {{> header}}
-        <div class="container">
-            {{{body}}}
-        </div>
-        {{> footer}}
-    </div>
+    {{> header}}
+
+    <main class="main-content container">
+        {{{body}}}
+    </main>
+
+    {{> footer}}
 </body>
 </html>

@@ -66,3 +66,17 @@ CREATE TABLE IF NOT EXISTS order_items (
     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
     FOREIGN KEY (book_id) REFERENCES books(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+USE bookstore_db;
+
+ALTER TABLE books
+ADD COLUMN image_url VARCHAR(255) DEFAULT NULL AFTER description;
+UPDATE books SET image_url = '/img/dac-nhan-tam.jpg' WHERE id = 3;
+USE bookstore_db;
+
+SELECT * FROM categories ORDER BY name, id;
+
+SELECT books.id AS book_id, books.title, books.category_id, categories.name AS category_name
+FROM books
+LEFT JOIN categories ON books.category_id = categories.id;
+UPDATE books SET category_id = 2 WHERE category_id = 7;
+DELETE FROM categories WHERE id IN (6, 7);
